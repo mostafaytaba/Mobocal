@@ -1,0 +1,179 @@
+/* Mobokal Design Tokens v1.0
+ * منبع حقیقت رنگ/فاصله/تایپ. در کد فقط از این متغیرها استفاده شود.
+ */
+
+:root {
+  /* ---------- Brand ---------- */
+  --brand-50: #f6f4ff;
+  --brand-100: #edeaff;
+  --brand-500: #6b57f0;
+  --brand-600: #4b32e8;
+  --brand-700: #3b25c4;
+
+  /* ---------- Ink / Neutral ---------- */
+  --ink-900: #0b1220;
+  --ink-700: #2a3347;
+  --ink-500: #5a6478;
+  --ink-300: #98a1b8;
+  --line: #e4e7ef;
+  --surface: #ffffff;
+  --surface-2: #fbfbfd;
+  --bg: #f6f7fa;
+
+  /* ---------- Semantic ---------- */
+  --success: #15803d;
+  --success-soft: #e7f6ec;
+  --warning: #b45309;
+  --warning-soft: #fdf3e3;
+  --danger: #b91c1c;
+  --danger-soft: #fdecec;
+  --info: #0e7c86;
+  --info-soft: #e4f5f7;
+
+  /* ---------- Data viz (ترتیب ثابت دستگاه‌ها) ---------- */
+  --data-1: #4b32e8;
+  --data-2: #0e7c86;
+  --data-3: #c2410c;
+  --data-4: #15803d;
+  --data-5: #a21caf;
+  --data-6: #475569;
+
+  /* ---------- Text roles ---------- */
+  --text: var(--ink-900);
+  --text-muted: var(--ink-500);
+  --text-subtle: var(--ink-300);
+  --text-on-brand: #ffffff;
+  --link: var(--brand-600);
+
+  /* ---------- Typography ---------- */
+  --font-fa: "Vazirmatn", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-latin: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.875rem;  /* 14 */
+  --text-base: 1rem;    /* 16 */
+  --text-lg: 1.125rem;  /* 18 */
+  --text-xl: 1.25rem;   /* 20 */
+  --text-2xl: 1.5rem;   /* 24 */
+  --text-3xl: 1.875rem; /* 30 */
+  --text-4xl: 2.25rem;  /* 36 */
+  --text-5xl: 3rem;     /* 48 */
+
+  --leading-xs: 1rem;
+  --leading-sm: 1.25rem;
+  --leading-base: 1.625rem;
+  --leading-lg: 1.75rem;
+  --leading-xl: 1.875rem;
+  --leading-2xl: 2rem;
+  --leading-3xl: 2.375rem;
+  --leading-4xl: 2.75rem;
+  --leading-5xl: 3.5rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-20: 5rem;    /* 80 */
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
+  --shadow-md: 0 2px 6px rgba(11, 18, 32, 0.06), 0 8px 24px rgba(11, 18, 32, 0.06);
+  --shadow-lg: 0 4px 12px rgba(11, 18, 32, 0.08), 0 16px 40px rgba(11, 18, 32, 0.10);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---------- Layout ---------- */
+  --container: 1280px;
+  --gutter: 1rem;
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* ---------- Focus ---------- */
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand-500);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+/* ---------- Dark theme ---------- */
+[data-theme="dark"] {
+  --brand-50: #1a1633;
+  --brand-100: #241d47;
+  --brand-500: #a497ff;
+  --brand-600: #8b7bff;
+  --brand-700: #a497ff;
+
+  --ink-900: #e8eaf2;
+  --ink-700: #c3c9d8;
+  --ink-500: #98a1b8;
+  --ink-300: #6b7488;
+  --line: #26314a;
+  --surface: #131a2b;
+  --surface-2: #1b2437;
+  --bg: #0b1220;
+
+  --success: #4ade80;
+  --success-soft: #12291c;
+  --warning: #fbbf24;
+  --warning-soft: #2b2210;
+  --danger: #f87171;
+  --danger-soft: #2b1414;
+  --info: #22d3ee;
+  --info-soft: #0d2a30;
+
+  --data-1: #8b7bff;
+  --data-2: #22d3ee;
+  --data-3: #fb923c;
+  --data-4: #4ade80;
+  --data-5: #e879f9;
+  --data-6: #94a3b8;
+
+  --text: var(--ink-900);
+  --text-muted: var(--ink-500);
+  --text-subtle: var(--ink-300);
+  --text-on-brand: #0b1220;
+  --link: var(--brand-600);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.45), 0 16px 40px rgba(0, 0, 0, 0.45);
+
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--brand-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

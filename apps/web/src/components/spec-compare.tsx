@@ -38,24 +38,23 @@ function BarLine({ bar, color }: { bar: BarSpec | null; color: string }) {
   const width =
     bar && bar.max > 0 ? Math.max(2, Math.min(100, Math.round((bar.value / bar.max) * 100))) : 0;
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5">
       <div
         dir="ltr"
-        className="h-2.5 flex-1 overflow-hidden rounded-pill ring-1 ring-inset ring-line/70"
-        style={{ backgroundColor: "color-mix(in srgb, var(--ink-900) 7%, transparent)" }}
+        className="h-1.5 flex-1 overflow-hidden rounded-pill"
+        style={{ backgroundColor: "color-mix(in srgb, var(--ink-900) 8%, transparent)" }}
       >
         {bar ? (
           <div
             className="h-full rounded-pill"
             style={{
               width: `${width}%`,
-              backgroundColor: color,
-              boxShadow: `0 0 14px -3px ${color}`,
+              backgroundImage: `linear-gradient(90deg, color-mix(in srgb, ${color} 55%, transparent), ${color})`,
             }}
           />
         ) : null}
       </div>
-      <span className="num w-24 shrink-0 text-end text-[11px] font-bold text-ink-900">
+      <span className="num min-w-[2.25rem] shrink-0 text-start text-[11px] font-bold text-ink-900">
         {bar ? bar.display : "—"}
       </span>
     </div>

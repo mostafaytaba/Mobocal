@@ -94,9 +94,9 @@ export function SpecDetail({ product }: { product: ProductDetail }) {
                       </div>
                     </div>
                   ) : null}
-                  <div className="px-4 py-2">
+                  <div className="px-2 py-2">
                     {section.title ? (
-                      <h3 className="mb-1 mt-2 font-heading text-sm font-bold text-brand-700">
+                      <h3 className="mb-1 mt-2 px-3 font-heading text-sm font-bold text-brand-700">
                         {section.title}
                       </h3>
                     ) : null}
@@ -106,7 +106,7 @@ export function SpecDetail({ product }: { product: ProductDetail }) {
                         return (
                           <div
                             key={field.key}
-                            className="grid grid-cols-1 gap-1 rounded-lg py-2.5 transition-colors hover:bg-page sm:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] sm:items-start sm:gap-6"
+                            className="grid grid-cols-1 gap-1 rounded-lg px-3 py-2.5 transition-colors hover:bg-page sm:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] sm:items-start sm:gap-6"
                           >
                             <dt className="text-sm text-ink-500">{field.label}</dt>
                             <dd className="text-sm font-medium text-ink-900 sm:text-end">

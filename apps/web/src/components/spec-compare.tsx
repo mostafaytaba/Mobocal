@@ -41,13 +41,17 @@ function BarLine({ bar, color }: { bar: BarSpec | null; color: string }) {
     <div className="flex items-center gap-2">
       <div
         dir="ltr"
-        className="h-2 flex-1 overflow-hidden rounded-pill ring-1 ring-inset ring-line/60"
+        className="h-2.5 flex-1 overflow-hidden rounded-pill ring-1 ring-inset ring-line/70"
         style={{ backgroundColor: "color-mix(in srgb, var(--ink-900) 7%, transparent)" }}
       >
         {bar ? (
           <div
             className="h-full rounded-pill"
-            style={{ width: `${width}%`, backgroundColor: color }}
+            style={{
+              width: `${width}%`,
+              backgroundColor: color,
+              boxShadow: `0 0 14px -3px ${color}`,
+            }}
           />
         ) : null}
       </div>
@@ -123,6 +127,52 @@ function MetricPair({
   );
 }
 
+function ScoreTile({ label, a, b }: { label: string; a: BarSpec | null; b: BarSpec | null }) {
+  return (
+    <div className="rounded-xl border border-line bg-surface p-3">
+      <span className="mb-2 block font-heading text-xs font-bold text-ink-700">{label}</span>
+      <div className="space-y-1.5">
+        <BarLine bar={a} color={COMPARE_PALETTE[0].line} />
+        <BarLine bar={b} color={COMPARE_PALETTE[1].line} />
+      </div>
+    </div>
+  );
+}
+
+function OverallScore({ a, b }: { a: BarSpec | null; b: BarSpec | null }) {
+  const items = [
+    { bar: a, palette: COMPARE_PALETTE[0] },
+    { bar: b, palette: COMPARE_PALETTE[1] },
+  ];
+  return (
+    <div className="border-t border-line bg-page/40 px-4 py-4">
+      <div className="rounded-xl border border-line bg-surface p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="font-heading text-sm font-bold text-ink-900">امتیاز کلی موبوکال</span>
+          <div className="flex items-center gap-2">
+            {items.map(({ bar, palette }, index) => (
+              <span
+                key={index}
+                className="inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1"
+                style={{ backgroundColor: palette.soft }}
+              >
+                <span className="dot" style={{ backgroundColor: palette.line }} />
+                <span className="num text-lg font-extrabold" style={{ color: palette.ink }}>
+                  {bar?.display ?? "—"}
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="mt-3 space-y-1.5">
+          <BarLine bar={a} color={COMPARE_PALETTE[0].line} />
+          <BarLine bar={b} color={COMPARE_PALETTE[1].line} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ScoresCompare({ a, b }: { a: ProductDetail; b: ProductDetail }) {
   const barsA = scoreBars(a.specs) ?? [];
   const barsB = scoreBars(b.specs) ?? [];
@@ -142,47 +192,12 @@ function ScoresCompare({ a, b }: { a: ProductDetail; b: ProductDetail }) {
           امتیاز موبوکال
         </h2>
       </div>
-      <div className="grid gap-x-6 gap-y-4 px-4 py-4 sm:grid-cols-2">
+      <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
         {rows.map(({ key, ...row }) => (
-          <PairRow key={key} {...row} />
+          <ScoreTile key={key} {...row} />
         ))}
       </div>
-      {overallA || overallB ? (
-        <div className="border-t border-line bg-page/40 px-4 py-4">
-          <div
-            className="rounded-xl border border-line p-4"
-            style={{
-              backgroundImage:
-                "linear-gradient(135deg, var(--cmp-a-soft), var(--cmp-b-soft))",
-            }}
-          >
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <span className="font-heading text-sm font-bold text-ink-900">
-                امتیاز موبوکال
-              </span>
-              <div className="flex items-baseline gap-2">
-                <span
-                  className="num text-2xl font-extrabold"
-                  style={{ color: COMPARE_PALETTE[0].ink }}
-                >
-                  {overallA?.value ?? "—"}
-                </span>
-                <span className="text-xs font-medium text-ink-500">/</span>
-                <span
-                  className="num text-2xl font-extrabold"
-                  style={{ color: COMPARE_PALETTE[1].ink }}
-                >
-                  {overallB?.value ?? "—"}
-                </span>
-              </div>
-            </div>
-            <div className="space-y-1">
-              <BarLine bar={overallA} color={COMPARE_PALETTE[0].line} />
-              <BarLine bar={overallB} color={COMPARE_PALETTE[1].line} />
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {overallA || overallB ? <OverallScore a={overallA} b={overallB} /> : null}
     </section>
   );
 }

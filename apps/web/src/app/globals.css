@@ -16,7 +16,7 @@
   --grid-line: rgba(15,118,110,0.07);
   --bg-img:
     radial-gradient(70% 60% at 10% -12%, rgba(20,184,166,0.22), transparent 60%),
-    radial-gradient(55% 50% at 92% -6%, rgba(47,91,234,0.13), transparent 62%),
+    radial-gradient(55% 50% at 92% -6%, rgba(124,92,245,0.11), transparent 62%),
     radial-gradient(70% 60% at 50% 112%, rgba(20,184,166,0.12), transparent 62%),
     radial-gradient(rgba(11,18,21,0.045) 1px, transparent 1.4px),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -37,8 +37,8 @@
   --danger: #b91c1c;   --danger-soft: #fbeceb;
   --info: #0f5f6b;     --info-soft: #e8f3f4;
 
-  --cmp-a: #e5484d; --cmp-a-soft: #fdecec; --cmp-a-ink: #9f1d22;
-  --cmp-b: #2f5bea; --cmp-b-soft: #e8eefd; --cmp-b-ink: #1e3fb0;
+  --cmp-a: #0d9488; --cmp-a-soft: #e3f5f1; --cmp-a-ink: #0a524c;
+  --cmp-b: #7c5cf5; --cmp-b-soft: #efeafd; --cmp-b-ink: #4c2fa0;
 
   --aurora-1: transparent; --aurora-2: transparent; --aurora-3: transparent;
   --card-highlight: inset 0 0 0 0 transparent;
@@ -55,7 +55,7 @@
   --grid-line: rgba(45,212,191,0.055);
   --bg-img:
     radial-gradient(70% 60% at 10% -12%, rgba(20,184,166,0.20), transparent 60%),
-    radial-gradient(55% 50% at 92% -6%, rgba(47,91,234,0.18), transparent 62%),
+    radial-gradient(55% 50% at 92% -6%, rgba(124,92,245,0.16), transparent 62%),
     radial-gradient(70% 60% at 50% 112%, rgba(20,184,166,0.12), transparent 62%),
     radial-gradient(rgba(232,240,241,0.035) 1px, transparent 1.4px),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -74,8 +74,8 @@
   --danger: #f87171;   --danger-soft: #261313;
   --info: #5fd0dd;     --info-soft: #0f2327;
 
-  --cmp-a: #ff6b70; --cmp-a-soft: #2f1517; --cmp-a-ink: #ffa3a6;
-  --cmp-b: #6b8cff; --cmp-b-soft: #141d3a; --cmp-b-ink: #a5b8ff;
+  --cmp-a: #2dd4bf; --cmp-a-soft: #0b2724; --cmp-a-ink: #5eead4;
+  --cmp-b: #a78bfa; --cmp-b-soft: #1c1734; --cmp-b-ink: #c4b5fd;
 }
 
 /* متغیرهای مشتق (برای سازگاری با کد قبلی) */

@@ -69,6 +69,40 @@ function BarLine({ bar, color }: { bar: BarSpec | null; color: string }) {
   );
 }
 
+function NamedBar({
+  bar,
+  palette,
+  name,
+  size = "sm",
+}: {
+  bar: BarSpec | null;
+  palette: (typeof COMPARE_PALETTE)[number];
+  name: string;
+  size?: "sm" | "lg";
+}) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-ink-500">
+          <span className="dot" style={{ backgroundColor: palette.line }} />
+          <span className="truncate">{name}</span>
+        </span>
+        <span
+          className={
+            size === "lg"
+              ? "num shrink-0 text-base font-extrabold"
+              : "num shrink-0 text-xs font-bold"
+          }
+          style={{ color: palette.ink }}
+        >
+          {bar ? bar.display : "—"}
+        </span>
+      </div>
+      <BarTrack bar={bar} color={palette.line} />
+    </div>
+  );
+}
+
 type PairRowData = { key: string; label: string; a: BarSpec | null; b: BarSpec | null };
 
 function PairRow({ label, a, b }: PairRowData) {
@@ -134,13 +168,25 @@ function MetricPair({
   );
 }
 
-function ScoreTile({ label, a, b }: { label: string; a: BarSpec | null; b: BarSpec | null }) {
+function ScoreTile({
+  label,
+  a,
+  b,
+  nameA,
+  nameB,
+}: {
+  label: string;
+  a: BarSpec | null;
+  b: BarSpec | null;
+  nameA: string;
+  nameB: string;
+}) {
   return (
     <div className="rounded-xl border border-line bg-surface p-3">
       <span className="mb-2 block font-heading text-xs font-bold text-ink-700">{label}</span>
-      <div className="space-y-1.5">
-        <BarLine bar={a} color={COMPARE_PALETTE[0].line} />
-        <BarLine bar={b} color={COMPARE_PALETTE[1].line} />
+      <div className="space-y-2.5">
+        <NamedBar bar={a} palette={COMPARE_PALETTE[0]} name={nameA} />
+        <NamedBar bar={b} palette={COMPARE_PALETTE[1]} name={nameB} />
       </div>
     </div>
   );
@@ -158,8 +204,8 @@ function OverallScore({
   nameB: string;
 }) {
   const items = [
-    { bar: scoreA, palette: COMPARE_PALETTE[0], name: nameA },
-    { bar: scoreB, palette: COMPARE_PALETTE[1], name: nameB },
+    { bar: scoreA, palette: COMPARE_PALETTE[0] as (typeof COMPARE_PALETTE)[number], name: nameA },
+    { bar: scoreB, palette: COMPARE_PALETTE[1] as (typeof COMPARE_PALETTE)[number], name: nameB },
   ];
   return (
     <div className="border-t border-line bg-page/40 px-4 py-4">
@@ -167,21 +213,7 @@ function OverallScore({
         <h4 className="mb-3 font-heading text-sm font-bold text-ink-900">امتیاز کلی موبوکال</h4>
         <div className="space-y-3">
           {items.map(({ bar, palette, name }, index) => (
-            <div key={index} className="space-y-1.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="flex min-w-0 items-center gap-1.5 text-xs text-ink-500">
-                  <span className="dot" style={{ backgroundColor: palette.line }} />
-                  <span className="truncate">{name}</span>
-                </span>
-                <span
-                  className="num shrink-0 text-base font-extrabold"
-                  style={{ color: palette.ink }}
-                >
-                  {bar?.display ?? "—"}
-                </span>
-              </div>
-              <BarTrack bar={bar} color={palette.line} />
-            </div>
+            <NamedBar key={index} bar={bar} palette={palette} name={name} size="lg" />
           ))}
         </div>
       </div>
@@ -210,7 +242,7 @@ function ScoresCompare({ a, b }: { a: ProductDetail; b: ProductDetail }) {
       </div>
       <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
         {rows.map(({ key, ...row }) => (
-          <ScoreTile key={key} {...row} />
+          <ScoreTile key={key} {...row} nameA={a.name} nameB={b.name} />
         ))}
       </div>
       {overallA || overallB ? (

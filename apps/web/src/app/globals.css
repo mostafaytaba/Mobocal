@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   Mobocal — design system : Lab (آزمایشگاهی / داده‌محور)
+   خاکستری سرد، فیروزه‌ای تیره، اعداد با فونت تک‌فاصله، خطوط مویی و گوشهٔ ۶ پیکسلی. حس داشبورد فنی.
+   نام همهٔ کلاس‌ها و متغیرهای قبلی حفظ شده؛ فقط فایل را جایگزین کنید.
+   ========================================================= */
+:root {
+  --brand-50: #e9f6f4; --brand-100: #cdebe7;
+  --brand-500: #0f766e; --brand-600: #0d6962; --brand-700: #0a524c;
+  --accent-500: #14b8a6; --accent-600: #0d9488;
+  --ink-900: #0b1215; --ink-700: #2b383d; --ink-500: #5d6d73; --ink-300: #9aa8ad;
+  --line: #dde3e5; --surface: #ffffff; --surface-2: #f2f5f6; --bg: #f2f5f6;
+  --grid-line: rgba(15,118,110,0.07);
+  --bg-img:
+    radial-gradient(70% 60% at 10% -12%, rgba(20,184,166,0.22), transparent 60%),
+    radial-gradient(55% 50% at 92% -6%, rgba(47,91,234,0.13), transparent 62%),
+    radial-gradient(70% 60% at 50% 112%, rgba(20,184,166,0.12), transparent 62%),
+    radial-gradient(rgba(11,18,21,0.045) 1px, transparent 1.4px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  --bg-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px, 56px 56px, 56px 56px;
+  --h-track: -0.015em; --focus: #0f766e;
+  --r-card: 14px; --r-btn: 10px; --r-tile: 10px; --r-icon: 10px;
+  --shadow-md: 0 1px 2px rgba(11,18,21,0.04), 0 10px 30px -20px rgba(11,18,21,0.35);
+  --shadow-lg: 0 2px 8px rgba(11,18,21,0.05), 0 26px 56px -28px rgba(11,18,21,0.45);
+  --hover-lift: translateY(-3px); --hover-border: #0f766e;
+  --btn-bg: #0f766e; --btn-fg: #ffffff; --btn-hover-bg: #0b1215; --btn-hover-fg: #ffffff;
+  --chip-bg: #e9f6f4; --chip-fg: #0a524c; --chip-bd: #cdebe7;
+  --icon-bg: #0b1215; --icon-fg: #5eead4;
+  --sel-bg: #99f0e4; --sel-fg: #0b1215;
+
+  --success: #166534;  --success-soft: #ecf6ee;
+  --warning: #92400e;  --warning-soft: #fbf3e4;
+  --danger: #b91c1c;   --danger-soft: #fbeceb;
+  --info: #0f5f6b;     --info-soft: #e8f3f4;
+
+  --cmp-a: #e5484d; --cmp-a-soft: #fdecec; --cmp-a-ink: #9f1d22;
+  --cmp-b: #2f5bea; --cmp-b-soft: #e8eefd; --cmp-b-ink: #1e3fb0;
+
+  --aurora-1: transparent; --aurora-2: transparent; --aurora-3: transparent;
+  --card-highlight: inset 0 0 0 0 transparent;
+  --shadow-sm: 0 8px 24px -22px rgba(11,18,21,0.55);
+  --shadow-brand: none;
+}
+
+[data-theme="dark"] {
+  --brand-50: #0c1f1d; --brand-100: #112b28;
+  --brand-500: #2dd4bf; --brand-600: #14b8a6; --brand-700: #5eead4;
+  --accent-500: #2dd4bf; --accent-600: #5eead4;
+  --ink-900: #e8f0f1; --ink-700: #bccbce; --ink-500: #81969b; --ink-300: #4f5f64;
+  --line: #1c2a2e; --surface: #0e1517; --surface-2: #131c1f; --bg: #060a0b;
+  --grid-line: rgba(45,212,191,0.055);
+  --bg-img:
+    radial-gradient(70% 60% at 10% -12%, rgba(20,184,166,0.20), transparent 60%),
+    radial-gradient(55% 50% at 92% -6%, rgba(47,91,234,0.18), transparent 62%),
+    radial-gradient(70% 60% at 50% 112%, rgba(20,184,166,0.12), transparent 62%),
+    radial-gradient(rgba(232,240,241,0.035) 1px, transparent 1.4px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  --bg-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px, 56px 56px, 56px 56px;
+  --hover-border: #2dd4bf; --focus: #2dd4bf;
+  --shadow-md: 0 1px 2px rgba(0,0,0,0.5), 0 10px 30px -20px rgba(0,0,0,0.8);
+  --shadow-lg: 0 2px 8px rgba(0,0,0,0.5), 0 26px 56px -28px rgba(0,0,0,0.9);
+  --btn-bg: #2dd4bf; --btn-fg: #04100e; --btn-hover-bg: #e8f0f1; --btn-hover-fg: #04100e;
+  --chip-bg: #112b28; --chip-fg: #5eead4; --chip-bd: #17403b;
+  --icon-bg: #2dd4bf; --icon-fg: #04100e;
+  --sel-bg: #0f766e; --sel-fg: #ffffff;
+
+  --success: #4ade80;  --success-soft: #11231a;
+  --warning: #fbbf24;  --warning-soft: #251e0e;
+  --danger: #f87171;   --danger-soft: #261313;
+  --info: #5fd0dd;     --info-soft: #0f2327;
+
+  --cmp-a: #ff6b70; --cmp-a-soft: #2f1517; --cmp-a-ink: #ffa3a6;
+  --cmp-b: #6b8cff; --cmp-b-soft: #141d3a; --cmp-b-ink: #a5b8ff;
+}
+
+/* متغیرهای مشتق (برای سازگاری با کد قبلی) */
+:root,
+[data-theme="dark"] {
+  --grad-brand: linear-gradient(0deg, var(--btn-bg), var(--btn-bg));
+  --grad-brand-soft: linear-gradient(0deg, var(--surface-2), var(--surface-2));
+  --grad-text: linear-gradient(0deg, var(--ink-900), var(--ink-900));
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply text-ink-900 antialiased;
+    background-color: var(--bg);
+    background-image: var(--bg-img);
+    background-size: var(--bg-size);
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading font-bold tracking-tight;
+    letter-spacing: var(--h-track);
+  }
+
+  ::selection { background: var(--sel-bg); color: var(--sel-fg); }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  table { border-collapse: separate; border-spacing: 0; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink-300); }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-container px-4 md:px-6; }
+  .container-narrow { @apply mx-auto w-full max-w-5xl px-4 md:px-6; }
+
+  .card {
+    @apply border border-line;
+    border-radius: var(--r-card);
+    background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: var(--shadow-md), inset 0 1px 0 color-mix(in srgb, #ffffff 55%, transparent);
+  }
+  [data-theme="dark"] .card {
+    box-shadow: var(--shadow-md), inset 0 1px 0 color-mix(in srgb, #ffffff 7%, transparent);
+  }
+
+  .card-hover {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: var(--hover-lift);
+    border-color: var(--hover-border);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .section-head {
+    @apply flex items-center gap-2.5 border-b border-line px-4 py-3;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 85%, transparent), transparent);
+  }
+
+  .section-icon {
+    @apply flex shrink-0 items-center justify-center;
+    width: 2rem; height: 2rem;
+    border-radius: var(--r-icon);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--icon-bg) 78%, #ffffff 22%), var(--icon-bg));
+    color: var(--icon-fg);
+    box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--icon-bg) 85%, transparent);
+  }
+
+  .spec-tile {
+    @apply border border-line p-3 text-center;
+    border-radius: var(--r-tile);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, transparent), color-mix(in srgb, var(--surface-2) 70%, transparent));
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .spec-tile:hover {
+    border-color: var(--hover-border);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .toc-link {
+    @apply flex items-center gap-2 px-3 py-2 text-sm text-ink-500;
+    border-radius: var(--r-tile);
+    border-inline-start: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .toc-link:hover {
+    background: var(--surface-2);
+    color: var(--ink-900);
+    border-inline-start-color: var(--accent-500);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 text-sm font-semibold
+           transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    height: 40px;
+    border-radius: var(--r-btn);
+  }
+
+  .btn-primary {
+    @apply btn;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--btn-bg) 84%, #ffffff 16%), var(--btn-bg));
+    color: var(--btn-fg);
+    border: 1px solid var(--btn-bg);
+    box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--btn-bg) 95%, transparent);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover {
+    background: var(--btn-hover-bg);
+    border-color: var(--btn-hover-bg);
+    color: var(--btn-hover-fg);
+    box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--btn-hover-bg) 95%, transparent);
+  }
+  .btn-primary:active { transform: translateY(1px); }
+
+  .btn-secondary {
+    @apply btn text-ink-900;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .btn-secondary:hover { border-color: var(--hover-border); }
+
+  .btn-ghost {
+    @apply btn text-ink-700;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--ink-900); }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-pill px-3 py-1 text-xs font-medium;
+    color: var(--chip-fg);
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-bd);
+  }
+
+  .chip-neutral {
+    @apply inline-flex items-center gap-1 rounded-pill px-3 py-1 text-xs font-medium text-ink-500;
+    background: transparent;
+    border: 1px solid var(--line);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(90deg, var(--accent-500), var(--cmp-b));
+    background-repeat: no-repeat;
+    background-size: 100% 0.42em;
+    background-position: 0 92%;
+    opacity: 1;
+    color: inherit;
+    background-blend-mode: normal;
+  }
+
+  .brand-mark {
+    display: block;
+    background-color: currentColor;
+    -webkit-mask-image: url("/brand/logo.svg");
+    mask-image: url("/brand/logo.svg");
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    -webkit-mask-size: contain; mask-size: contain;
+  }
+
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .dot { @apply inline-block h-2 w-2 shrink-0 rounded-full; }
+  .hero-glow {
+    position: absolute;
+    display: block;
+    border-radius: 9999px;
+    filter: blur(72px);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  [data-theme="dark"] .hero-glow { opacity: 0.24; }
+
+  /* ---------- کلاس‌های جدید (اختیاری) ---------- */
+  .label {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .rule-dotted { border: 0; border-top: 1px dashed var(--line); }
+  .win {
+    box-shadow: inset 3px 0 0 var(--accent-500);
+    background: color-mix(in srgb, var(--accent-500) 10%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

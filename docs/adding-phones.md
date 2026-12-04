@@ -77,8 +77,8 @@ docker compose exec api python -m app.db.upsert_phones
 قالب `field,value` کاتالوگ است. روی سرور (داخل کانتینر API) اجرا کنید:
 
 ```bash
-scp scrape_tools/nanoreview_scraper.py root@<host>:/opt/mobokal/scrape/
-docker compose run --rm --no-deps -v /opt/mobokal/scrape:/scrape \
+scp scrape_tools/nanoreview_scraper.py root@<host>:/opt/mobocal/scrape/
+docker compose run --rm --no-deps -v /opt/mobocal/scrape:/scrape \
   --entrypoint bash api -lc "pip install -q curl_cffi beautifulsoup4 lxml && \
   python /scrape/nanoreview_scraper.py https://nanoreview.net/en/phone/<slug> --out /scrape/out"
 ```
@@ -90,7 +90,7 @@ docker compose run --rm --no-deps -v /opt/mobokal/scrape:/scrape \
 سپس CSV را به فایل JSON کاتالوگ تبدیل کنید:
 
 ```bash
-docker compose run --rm --no-deps -v /opt/mobokal/scrape:/scrape \
+docker compose run --rm --no-deps -v /opt/mobocal/scrape:/scrape \
   --entrypoint python api /scrape/gen_entry.py /scrape/out/<slug>.csv /scrape/out/<slug>.json
 ```
 

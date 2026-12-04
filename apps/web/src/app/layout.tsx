@@ -61,7 +61,7 @@ export const viewport: Viewport = {
 const themeScript = `
 (function(){
   try {
-    var stored = localStorage.getItem('mobocal-theme') || localStorage.getItem('mobokal-theme');
+    var stored = localStorage.getItem('mobocal-theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     var theme = stored || (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);

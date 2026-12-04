@@ -157,7 +157,7 @@ SOURCES = [
     ("geekbench", "Geekbench", "benchmark", "نتایج عمومی Geekbench Browser؛ شرایط استفاده منبع رعایت شود.", "https://browser.geekbench.com"),
     ("antutu", "AnTuTu", "benchmark", "استفاده تجاری نیازمند هماهنگی با AnTuTu است.", "https://www.antutu.com"),
     ("dxomark", "DXOMark", "benchmark", "امتیازها دارایی DXOMark است؛ نمایش با ذکر منبع.", "https://www.dxomark.com"),
-    ("mobokal", "Mobokal Lab", "in-house", "تست اختصاصی موبوکال (مالکیت خودمان).", None),
+    ("mobocal", "Mobocal Lab", "in-house", "تست اختصاصی موبوکال (مالکیت خودمان).", None),
     ("gsmarena", "GSMArena", "specs", "فقط برای تطبیق شناسه؛ هات‌لینک تصویر ممنوع.", "https://www.gsmarena.com"),
 ]
 
@@ -170,7 +170,7 @@ TESTS = [
     ("antutu-v10-mem", "antutu", "AnTuTu v10 Memory", "pts", True, "product", "performance"),
     ("antutu-v10-ux", "antutu", "AnTuTu v10 UX", "pts", True, "product", "performance"),
     ("dxomark-camera-total", "dxomark", "DXOMark Camera", "pts", True, "product", "camera"),
-    ("mobokal-battery-hours", "mobokal", "Mobokal Battery Endurance", "h", True, "product", "battery"),
+    ("mobocal-battery-hours", "mobocal", "Mobocal Battery Endurance", "h", True, "product", "battery"),
 ]
 
 # brand, name, slug, year, month, chip, ram, storage, battery, charge_w,
@@ -368,7 +368,7 @@ async def seed() -> dict:
                 "antutu-v10-gpu": (int(antutu * 0.35), "v10"),
                 "antutu-v10-mem": (int(antutu * 0.15), "v10"),
                 "antutu-v10-ux": (int(antutu * 0.20), "v10"),
-                "mobokal-battery-hours": (battery_hours, "1"),
+                "mobocal-battery-hours": (battery_hours, "1"),
             }
             if dxo is not None:
                 results["dxomark-camera-total"] = (dxo, "v2")

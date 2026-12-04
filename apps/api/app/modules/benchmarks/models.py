@@ -25,7 +25,7 @@ SCORE_BUCKETS = ("performance", "camera", "battery", "display", "other")
 
 
 class BenchmarkSource(Base):
-    """منبع بنچمارک: geekbench, antutu, dxomark, mobokal_battery, gsmarena ..."""
+    """منبع بنچمارک: geekbench, antutu, dxomark, mobocal_battery, gsmarena ..."""
 
     __tablename__ = "benchmark_sources"
 

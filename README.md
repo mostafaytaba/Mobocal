@@ -32,7 +32,7 @@ phones, side-by-side comparisons, benchmark rankings and chips.
 ## Repository layout
 
 ```
-mobokal/
+mobocal/
 ├── apps/
 │   ├── api/                     FastAPI service
 │   │   ├── app/
@@ -68,7 +68,7 @@ docker compose exec api python -m app.db.upsert_phones
 - API docs: http://localhost:8000/docs
 - Health: http://localhost:8000/health
 
-The web container talks to the API over the internal `mobokal_net` network
+The web container talks to the API over the internal `mobocal_net` network
 (`API_URL=http://api:8000`). `NEXT_PUBLIC_SITE_URL` is used for canonical URLs,
 the sitemap and Open Graph metadata.
 
@@ -141,7 +141,7 @@ into the CSV/JSON, so the site never depends on the external host. Use
 
 ```bash
 # API tests
-docker run --rm -v "$PWD/apps/api:/app" -w /app mobokal/api:local python -m pytest -q
+docker run --rm -v "$PWD/apps/api:/app" -w /app mobocal/api:local python -m pytest -q
 
 # Frontend (requires Node 22)
 cd apps/web
@@ -154,7 +154,7 @@ Celery workers are disabled by default; enable them with
 
 ## Deployment
 
-The production instance runs from `/opt/mobokal` with Docker Compose:
+The production instance runs from `/opt/mobocal` with Docker Compose:
 
 ```bash
 docker compose build api web

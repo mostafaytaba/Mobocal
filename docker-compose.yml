@@ -1,23 +1,23 @@
-name: mobokal
+name: mobocal
 
 services:
   api:
     build:
       context: ./apps/api
-    image: mobokal/api:local
-    container_name: mobokal-api
+    image: mobocal/api:local
+    container_name: mobocal-api
     restart: unless-stopped
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+asyncpg://mobokal:${POSTGRES_PASSWORD}@postgres:5432/mobokal
+      DATABASE_URL: postgresql+asyncpg://mobocal:${POSTGRES_PASSWORD}@postgres:5432/mobocal
       REDIS_URL: redis://redis:6379/0
     ports:
       - "8000:8000"
     depends_on:
       - redis
     networks:
-      - mobokal_net
+      - mobocal_net
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
       interval: 30s
@@ -27,7 +27,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: mobokal-redis
+    container_name: mobocal-redis
     restart: unless-stopped
     command:
       - redis-server
@@ -40,7 +40,7 @@ services:
     volumes:
       - redis_data:/data
     networks:
-      - mobokal_net
+      - mobocal_net
 
   web:
     build:
@@ -48,8 +48,8 @@ services:
       args:
         API_URL: http://172.20.20.10:8000
         NEXT_PUBLIC_SITE_URL: http://172.20.20.10:3000
-    image: mobokal/web:local
-    container_name: mobokal-web
+    image: mobocal/web:local
+    container_name: mobocal-web
     restart: unless-stopped
     environment:
       API_URL: http://api:8000
@@ -60,32 +60,32 @@ services:
     depends_on:
       - api
     networks:
-      - mobokal_net
+      - mobocal_net
 
   worker:
     profiles: ["workers"]
     build:
       context: ./apps/api
-    image: mobokal/api:local
-    container_name: mobokal-worker
+    image: mobocal/api:local
+    container_name: mobocal-worker
     restart: unless-stopped
     command: ["celery", "-A", "app.workers.celery_app", "worker", "-Q", "default,scrapers", "-l", "info"]
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+asyncpg://mobokal:${POSTGRES_PASSWORD}@postgres:5432/mobokal
+      DATABASE_URL: postgresql+asyncpg://mobocal:${POSTGRES_PASSWORD}@postgres:5432/mobocal
       REDIS_URL: redis://redis:6379/0
     depends_on:
       - redis
     networks:
-      - mobokal_net
+      - mobocal_net
 
   beat:
     profiles: ["workers"]
     build:
       context: ./apps/api
-    image: mobokal/api:local
-    container_name: mobokal-beat
+    image: mobocal/api:local
+    container_name: mobocal-beat
     restart: unless-stopped
     command: ["celery", "-A", "app.workers.celery_app", "beat", "-l", "info"]
     env_file:
@@ -95,11 +95,11 @@ services:
     depends_on:
       - redis
     networks:
-      - mobokal_net
+      - mobocal_net
 
 volumes:
   redis_data:
 
 networks:
-  mobokal_net:
-    name: mobokal_net
+  mobocal_net:
+    name: mobocal_net

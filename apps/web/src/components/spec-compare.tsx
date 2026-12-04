@@ -34,29 +34,37 @@ function hasValue(value: unknown): boolean {
   return true;
 }
 
-function BarLine({ bar, color }: { bar: BarSpec | null; color: string }) {
+function BarTrack({ bar, color }: { bar: BarSpec | null; color: string }) {
   const width =
     bar && bar.max > 0 ? Math.max(2, Math.min(100, Math.round((bar.value / bar.max) * 100))) : 0;
   return (
-    <div className="flex items-center gap-1.5">
-      <div
-        dir="ltr"
-        className="h-1.5 flex-1 overflow-hidden rounded-pill"
-        style={{ backgroundColor: "color-mix(in srgb, var(--ink-900) 8%, transparent)" }}
-      >
-        {bar ? (
-          <div
-            className="h-full rounded-pill"
-            style={{
-              width: `${width}%`,
-              backgroundImage: `linear-gradient(90deg, color-mix(in srgb, ${color} 55%, transparent), ${color})`,
-            }}
-          />
-        ) : null}
+    <div
+      dir="ltr"
+      className="h-2.5 w-full overflow-hidden rounded-pill ring-1 ring-inset ring-line/70"
+      style={{ backgroundColor: "color-mix(in srgb, var(--ink-900) 7%, transparent)" }}
+    >
+      {bar ? (
+        <div
+          className="h-full rounded-pill"
+          style={{
+            width: `${width}%`,
+            backgroundImage: `linear-gradient(90deg, ${color}, ${color})`,
+            boxShadow: `0 0 14px -3px ${color}`,
+          }}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function BarLine({ bar, color }: { bar: BarSpec | null; color: string }) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center gap-1.5">
+        <span className="dot" style={{ backgroundColor: color }} />
+        <span className="num text-xs font-bold text-ink-900">{bar ? bar.display : "—"}</span>
       </div>
-      <span className="num min-w-[2.25rem] shrink-0 text-start text-[11px] font-bold text-ink-900">
-        {bar ? bar.display : "—"}
-      </span>
+      <BarTrack bar={bar} color={color} />
     </div>
   );
 }
@@ -138,34 +146,43 @@ function ScoreTile({ label, a, b }: { label: string; a: BarSpec | null; b: BarSp
   );
 }
 
-function OverallScore({ a, b }: { a: BarSpec | null; b: BarSpec | null }) {
+function OverallScore({
+  scoreA,
+  scoreB,
+  nameA,
+  nameB,
+}: {
+  scoreA: BarSpec | null;
+  scoreB: BarSpec | null;
+  nameA: string;
+  nameB: string;
+}) {
   const items = [
-    { bar: a, palette: COMPARE_PALETTE[0] },
-    { bar: b, palette: COMPARE_PALETTE[1] },
+    { bar: scoreA, palette: COMPARE_PALETTE[0], name: nameA },
+    { bar: scoreB, palette: COMPARE_PALETTE[1], name: nameB },
   ];
   return (
     <div className="border-t border-line bg-page/40 px-4 py-4">
       <div className="rounded-xl border border-line bg-surface p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-heading text-sm font-bold text-ink-900">امتیاز کلی موبوکال</span>
-          <div className="flex items-center gap-2">
-            {items.map(({ bar, palette }, index) => (
-              <span
-                key={index}
-                className="inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1"
-                style={{ backgroundColor: palette.soft }}
-              >
-                <span className="dot" style={{ backgroundColor: palette.line }} />
-                <span className="num text-lg font-extrabold" style={{ color: palette.ink }}>
+        <h4 className="mb-3 font-heading text-sm font-bold text-ink-900">امتیاز کلی موبوکال</h4>
+        <div className="space-y-3">
+          {items.map(({ bar, palette, name }, index) => (
+            <div key={index} className="space-y-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="flex min-w-0 items-center gap-1.5 text-xs text-ink-500">
+                  <span className="dot" style={{ backgroundColor: palette.line }} />
+                  <span className="truncate">{name}</span>
+                </span>
+                <span
+                  className="num shrink-0 text-base font-extrabold"
+                  style={{ color: palette.ink }}
+                >
                   {bar?.display ?? "—"}
                 </span>
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          <BarLine bar={a} color={COMPARE_PALETTE[0].line} />
-          <BarLine bar={b} color={COMPARE_PALETTE[1].line} />
+              </div>
+              <BarTrack bar={bar} color={palette.line} />
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -196,7 +213,9 @@ function ScoresCompare({ a, b }: { a: ProductDetail; b: ProductDetail }) {
           <ScoreTile key={key} {...row} />
         ))}
       </div>
-      {overallA || overallB ? <OverallScore a={overallA} b={overallB} /> : null}
+      {overallA || overallB ? (
+        <OverallScore scoreA={overallA} scoreB={overallB} nameA={a.name} nameB={b.name} />
+      ) : null}
     </section>
   );
 }

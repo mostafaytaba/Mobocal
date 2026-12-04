@@ -7,7 +7,8 @@ export function ProgressBar({
   max,
   display,
   color,
-}: BarSpec & { color?: string }) {
+  bare = false,
+}: BarSpec & { color?: string; bare?: boolean }) {
   const pct = max > 0 ? Math.max(2, Math.min(100, Math.round((value / max) * 100))) : 0;
   const fill = color
     ? `linear-gradient(90deg, ${color}, ${color})`
@@ -16,10 +17,12 @@ export function ProgressBar({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="text-xs text-ink-500">{label}</span>
-        <span className="num text-xs font-bold text-ink-900">{display}</span>
-      </div>
+      {bare ? null : (
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-xs text-ink-500">{label}</span>
+          <span className="num text-xs font-bold text-ink-900">{display}</span>
+        </div>
+      )}
       <div
         dir="ltr"
         className="h-2.5 w-full overflow-hidden rounded-pill ring-1 ring-inset ring-line/70"
@@ -86,15 +89,12 @@ export function ScoresWidget({ bars, color }: { bars: BarSpec[]; color?: string 
       </div>
       {overall ? (
         <div className="border-t border-line bg-page/40 px-4 py-4">
-          <div className="mb-2 flex items-end justify-between gap-3">
-            <span className="font-heading text-sm font-bold text-ink-900">
-              {overall.label}
-            </span>
+          <div className="mb-2 flex items-end justify-end gap-3">
             <span className="num text-2xl font-extrabold text-gradient">
               {overall.display}
             </span>
           </div>
-          <ProgressBar {...overall} color={color} />
+          <ProgressBar {...overall} color={color} bare />
         </div>
       ) : null}
     </section>

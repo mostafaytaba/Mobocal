@@ -57,18 +57,6 @@ function BarTrack({ bar, color }: { bar: BarSpec | null; color: string }) {
   );
 }
 
-function BarLine({ bar, color }: { bar: BarSpec | null; color: string }) {
-  return (
-    <div className="space-y-1.5">
-      <div className="flex items-center gap-1.5">
-        <span className="dot" style={{ backgroundColor: color }} />
-        <span className="num text-xs font-bold text-ink-900">{bar ? bar.display : "—"}</span>
-      </div>
-      <BarTrack bar={bar} color={color} />
-    </div>
-  );
-}
-
 function NamedBar({
   bar,
   palette,
@@ -105,12 +93,18 @@ function NamedBar({
 
 type PairRowData = { key: string; label: string; a: BarSpec | null; b: BarSpec | null };
 
-function PairRow({ label, a, b }: PairRowData) {
+function PairRow({
+  label,
+  a,
+  b,
+  nameA,
+  nameB,
+}: PairRowData & { nameA: string; nameB: string }) {
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       {label ? <span className="block text-[11px] font-medium text-ink-500">{label}</span> : null}
-      <BarLine bar={a} color={COMPARE_PALETTE[0].line} />
-      <BarLine bar={b} color={COMPARE_PALETTE[1].line} />
+      <NamedBar bar={a} palette={COMPARE_PALETTE[0]} name={nameA} />
+      <NamedBar bar={b} palette={COMPARE_PALETTE[1]} name={nameB} />
     </div>
   );
 }
@@ -132,15 +126,25 @@ function zipBars(aBars: BarSpec[] | null, bBars: BarSpec[] | null): PairRowData[
   return order.map((key) => rows.get(key)!);
 }
 
-function BarsCard({ title, rows }: { title: string; rows: PairRowData[] }) {
+function BarsCard({
+  title,
+  rows,
+  nameA,
+  nameB,
+}: {
+  title: string;
+  rows: PairRowData[];
+  nameA: string;
+  nameB: string;
+}) {
   if (rows.length === 0) return null;
   return (
     <div className="border-t border-line bg-page/40 px-4 py-4">
       <div className="rounded-xl border border-line bg-surface p-4">
         <h4 className="mb-3 font-heading text-sm font-bold text-ink-900">{title}</h4>
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {rows.map(({ key, ...row }) => (
-            <PairRow key={key} {...row} />
+            <PairRow key={key} {...row} nameA={nameA} nameB={nameB} />
           ))}
         </div>
       </div>
@@ -164,6 +168,8 @@ function MetricPair({
     <BarsCard
       title={aBar?.label ?? bBar!.label}
       rows={[{ key: "metric", label: "", a: aBar, b: bBar }]}
+      nameA={a.name}
+      nameB={b.name}
     />
   );
 }
@@ -253,7 +259,15 @@ function ScoresCompare({ a, b }: { a: ProductDetail; b: ProductDetail }) {
 }
 
 function DxoPair({ a, b }: { a: ProductDetail; b: ProductDetail }) {
-  return <DxoCompare title="DxOMark" dataA={dxomark(a.slug, a.specs)} dataB={dxomark(b.slug, b.specs)} />;
+  return (
+    <DxoCompare
+      title="DxOMark"
+      dataA={dxomark(a.slug, a.specs)}
+      dataB={dxomark(b.slug, b.specs)}
+      nameA={a.name}
+      nameB={b.name}
+    />
+  );
 }
 
 function DxoSelfiePair({ a, b }: { a: ProductDetail; b: ProductDetail }) {
@@ -262,6 +276,8 @@ function DxoSelfiePair({ a, b }: { a: ProductDetail; b: ProductDetail }) {
       title="DxOMark — دوربین سلفی"
       dataA={dxoSelfie(a.slug, a.specs)}
       dataB={dxoSelfie(b.slug, b.specs)}
+      nameA={a.name}
+      nameB={b.name}
     />
   );
 }
@@ -270,10 +286,14 @@ function DxoCompare({
   title,
   dataA,
   dataB,
+  nameA,
+  nameB,
 }: {
   title: string;
   dataA: DxomarkData | null;
   dataB: DxomarkData | null;
+  nameA: string;
+  nameB: string;
 }) {
   if (!dataA && !dataB) return null;
   const rows = zipBars(dataA?.bars ?? null, dataB?.bars ?? null);
@@ -288,9 +308,9 @@ function DxoCompare({
     <div className="border-t border-line bg-page/40 px-4 py-4">
       <div className="rounded-xl border border-line bg-surface p-4">
         <h4 className="mb-3 font-heading text-sm font-bold text-ink-900">{title}</h4>
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {rows.map(({ key, ...row }) => (
-            <PairRow key={key} {...row} />
+            <PairRow key={key} {...row} nameA={nameA} nameB={nameB} />
           ))}
         </div>
         {numbers.size > 0 ? (
@@ -318,8 +338,8 @@ function BenchmarkCompare({ a, b }: { a: ProductDetail; b: ProductDetail }) {
   if (geekbench.length === 0 && antutu.length === 0) return null;
   return (
     <div className="space-y-4 border-t border-line bg-page/40 px-4 py-4">
-      <BarsCard title="Geekbench 6" rows={geekbench} />
-      <BarsCard title="AnTuTu Benchmark 11" rows={antutu} />
+      <BarsCard title="Geekbench 6" rows={geekbench} nameA={a.name} nameB={b.name} />
+      <BarsCard title="AnTuTu Benchmark 11" rows={antutu} nameA={a.name} nameB={b.name} />
     </div>
   );
 }

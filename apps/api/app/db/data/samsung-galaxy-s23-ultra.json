@@ -1,0 +1,282 @@
+{
+    "slug":  "galaxy-s23-ultra",
+    "name":  "Samsung Galaxy S23 Ultra",
+    "brand":  {
+                  "slug":  "samsung",
+                  "name":  "Samsung"
+              },
+    "chip":  {
+                 "slug":  "snapdragon-8-gen-2",
+                 "name":  "Snapdragon 8 Gen 2",
+                 "brand_slug":  null,
+                 "brand_name":  null,
+                 "specs":  {
+                               "full_name":  "Snapdragon 8 Gen 2 Mobile Platform for Galaxy",
+                               "lithography_nm":  4,
+                               "process":  "4 nm (TSMC)",
+                               "cpu_cores":  "8 (1 + 2 + 2 + 3)",
+                               "architecture":  [
+                                                    "3 cores at 2 GHz: Cortex-A510",
+                                                    "2 cores at 2.8 GHz: Cortex-A710",
+                                                    "2 cores at 2.8 GHz: Cortex-A715",
+                                                    "1 core at 3.2 GHz: Cortex-X3"
+                                                ],
+                               "l3_cache":  "8 MB",
+                               "npu":  "Hexagon",
+                               "gpu":  {
+                                           "flops":  "~2089 GFLOPS",
+                                           "gpu_clock_mhz":  719,
+                                           "graphics":  "Adreno 740",
+                                           "shading_units":  1536
+                                       }
+                           }
+             },
+    "release_date":  "2023-02-17",
+    "ram_gb":  12,
+    "storage_gb":  256,
+    "image_url":  "/phones/samsung-galaxy-s23-ultra.jpg",
+    "specs":  {
+                  "scores":  {
+                                 "display":  84,
+                                 "camera":  80,
+                                 "performance":  70,
+                                 "gaming":  49,
+                                 "battery":  73,
+                                 "connectivity":  79,
+                                 "overall":  74
+                             },
+                  "battery":  {
+                                  "battery_type":  "Li-Ion",
+                                  "bypass_charging":  "Yes",
+                                  "capacity_mah":  5000,
+                                  "fast_charging":  "Yes (68% in 30 min)",
+                                  "full_charge_time":  "0:59 hr",
+                                  "gaming":  "06:22 hr",
+                                  "general":  "26:01 hr",
+                                  "max_charge_w":  45,
+                                  "replaceable":  "No",
+                                  "reverse_charging":  "Yes, (wireless)",
+                                  "standby":  "130 hr",
+                                  "video":  "15:38 hr",
+                                  "web":  "09:57 hr",
+                                  "wireless_charging":  "Yes (15 W)"
+                              },
+                  "camera":  {
+                                 "features":  [
+                                                  "Bokeh mode",
+                                                  "Pro mode",
+                                                  "RAW support"
+                                              ],
+                                 "flash":  "LED",
+                                 "image_resolution":  "16320 x 12240",
+                                 "lenses":  [
+                                                "Standard: 200 MP",
+                                                "Telephoto: 10 MP",
+                                                "Telephoto: 10 MP",
+                                                "Ultrawide: 12 MP"
+                                            ],
+                                 "matrix_mp":  200,
+                                 "selfie":  {
+                                                "aperture":  "f/2.2",
+                                                "autofocus":  "Phase autofocus",
+                                                "depth_sensor":  "No",
+                                                "focal_length":  "26 mm",
+                                                "image_resolution":  "4000 x 3000",
+                                                "megapixels":  "12 megapixels",
+                                                "pixel_size":  "1.12 micron",
+                                                "sensor":  "Samsung S5K3LU",
+                                                "sensor_size":  "1/3.24\" (≈ 0.31 inch)",
+                                                "stabilization":  "Digital",
+                                                "video_resolution":  "2160p (4K) at 60 FPS"
+                                            },
+                                 "slow_motion":  "960 FPS (1080p)",
+                                 "stabilization":  "Optical",
+                                 "standard":  {
+                                                  "aperture":  "f/1.7",
+                                                  "autofocus":  "Laser autofocus",
+                                                  "focal_length":  "23 mm",
+                                                  "image_resolution":  "200 MP",
+                                                  "pixel_size":  "0.64 micron",
+                                                  "sensor":  "Samsung ISOCELL HP2",
+                                                  "sensor_size":  "1/1.3\" (≈ 0.77 inch)",
+                                                  "stabilization":  "Optical"
+                                              },
+                                 "telephoto":  {
+                                                   "aperture":  "f/4.9",
+                                                   "focal_length":  "230 mm",
+                                                   "image_resolution":  "10 MP",
+                                                   "pixel_size":  "1.12 micron",
+                                                   "sensor":  "Sony IMX754",
+                                                   "sensor_size":  "1/3.52\" (≈ 0.28 inch)",
+                                                   "stabilization":  "Optical"
+                                               },
+                                 "ultrawide":  {
+                                                   "aperture":  "f/2.2",
+                                                   "focal_length":  "13 mm",
+                                                   "image_resolution":  "12 MP",
+                                                   "pixel_size":  "1.4 micron",
+                                                   "sensor":  "Sony IMX564",
+                                                   "sensor_size":  "1/2.55\" (≈ 0.39 inch)",
+                                                   "stabilization":  "Digital"
+                                               },
+                                 "video_1080p":  "Up to 120FPS",
+                                 "video_4k":  "Up to 60FPS",
+                                 "video_8k":  "Up to 30FPS",
+                                 "widest_angle":  "120°",
+                                 "zoom":  "Optical, 10x"
+                             },
+                  "design":  {
+                                 "colors":  [
+                                                "White",
+                                                "Black",
+                                                "Gray",
+                                                "Blue",
+                                                "Green",
+                                                "Red",
+                                                "Purple"
+                                            ],
+                                 "cooling":  "Vapor chamber",
+                                 "fingerprint":  "Yes, in-display",
+                                 "frame_material":  "Metal",
+                                 "height_mm":  163.4,
+                                 "rear_material":  "Glass",
+                                 "thickness_mm":  8.9,
+                                 "waterproof":  "IP68",
+                                 "weight_g":  233,
+                                 "width_mm":  78.1
+                             },
+                  "display":  {
+                                  "adaptive_refresh":  "Yes (24-120 Hz)",
+                                  "aspect_ratio":  "19.3:9",
+                                  "brightness_nits":  1750,
+                                  "features":  [
+                                                   "DCI-P3",
+                                                   "Always-On Display"
+                                               ],
+                                  "hdr":  "Yes, HDR10+",
+                                  "ppi":  501,
+                                  "protection":  "Gorilla Glass Victus 2",
+                                  "refresh_hz":  120,
+                                  "resolution":  "1440 x 3088 pixels",
+                                  "screen_to_body":  89.5,
+                                  "size_in":  6.8,
+                                  "touch_sampling_hz":  240,
+                                  "type":  "Dynamic AMOLED"
+                              },
+                  "hardware":  {
+                                   "architecture":  [
+                                                        "3 cores at 2 GHz: Cortex-A510",
+                                                        "2 cores at 2.8 GHz: Cortex-A710",
+                                                        "2 cores at 2.8 GHz: Cortex-A715",
+                                                        "1 core at 3.2 GHz: Cortex-X3"
+                                                    ],
+                                   "chipset":  "Snapdragon 8 Gen 2 Mobile Platform for Galaxy",
+                                   "cpu_cores":  "8 (1 + 2 + 2 + 3)",
+                                   "gpu":  {
+                                               "flops":  "~2089 GFLOPS",
+                                               "gpu_clock_mhz":  719,
+                                               "graphics":  "Adreno 740",
+                                               "shading_units":  1536
+                                           },
+                                   "l3_cache":  "8 MB",
+                                   "lithography_nm":  4,
+                                   "manufacturing":  "TSMC",
+                                   "max_clock_mhz":  3360,
+                                   "npu":  "Hexagon"
+                               },
+                  "memory":  {
+                                 "channels":  4,
+                                 "memory_card":  "No",
+                                 "memory_clock_mhz":  4200,
+                                 "memory_type":  "LPDDR5X",
+                                 "ram_options":  "256GB 8GB RAM, 256GB 12GB RAM, 512GB 12GB RAM, 1TB 12GB RAM",
+                                 "storage_size":  "256 GB",
+                                 "storage_type":  "UFS 4.0"
+                             },
+                  "network":  {
+                                  "bluetooth_features":  "LE",
+                                  "bluetooth_version":  "5.3",
+                                  "displayport":  "Yes, DP 1.2",
+                                  "esim":  "Yes",
+                                  "five_g":  "Yes",
+                                  "gps":  "GPS, GLONASS, Beidou, Galileo, QZSS",
+                                  "hybrid_slot":  "No",
+                                  "infrared":  "No",
+                                  "lte_cat":  "20",
+                                  "nfc":  "Yes",
+                                  "sim_count":  "1",
+                                  "sim_type":  "Nano",
+                                  "usb_features":  [
+                                                       "Charging",
+                                                       "USB-Storage mode",
+                                                       "OTG"
+                                                   ],
+                                  "usb_type":  "USB Type-C",
+                                  "usb_version":  "3.2",
+                                  "wifi_features":  [
+                                                        "Dual Band",
+                                                        "Wi-Fi MiMO",
+                                                        "Wi-Fi Direct",
+                                                        "Wi-Fi Hotspot",
+                                                        "Wi-Fi Display"
+                                                    ],
+                                  "wifi_standard":  "Wi-Fi 6E (802.11 a/b/g/n/ac/ax)"
+                              },
+                  "other":  {
+                                "colors":  [
+                                               "White",
+                                               "Black",
+                                               "Gray",
+                                               "Blue",
+                                               "Green",
+                                               "Red",
+                                               "Purple"
+                                           ],
+                                "launch_price":  "$1199",
+                                "release_date":  "2023-02-17",
+                                "sensors":  [
+                                                "Hall-effect sensor",
+                                                "Barometer",
+                                                "Proximity sensor",
+                                                "Gyroscope",
+                                                "Accelerometer",
+                                                "Ambient light sensor",
+                                                "Compass",
+                                                "Fingerprint"
+                                            ]
+                            },
+                  "software":  {
+                                   "os":  "Android 13 (Can be upgraded to Android 17)",
+                                   "os_size":  "39.9 GB",
+                                   "os_updates":  "4 years",
+                                   "rom":  "One UI 9.0",
+                                   "security_updates":  "5 years"
+                               },
+                  "sound":  {
+                                "dolby_atmos":  "Yes",
+                                "fm_radio":  "No",
+                                "headphone_jack":  "No",
+                                "max_loudness":  "91.8 dB",
+                                "speakers":  "Stereo"
+                            },
+                  "benchmarks":  {
+                                     "antutu_cpu":  556398,
+                                     "antutu_gpu":  445907,
+                                     "antutu_memory":  285085,
+                                     "antutu_total":  1762339,
+                                     "antutu_ux":  474949,
+                                     "dxo_bokeh":  70,
+                                     "dxo_generic":  140,
+                                     "dxo_photo":  139,
+                                     "dxo_preview":  73,
+                                     "dxo_selfie":  141,
+                                     "dxo_selfie_photo":  139,
+                                     "dxo_selfie_video":  145,
+                                     "dxo_video":  137,
+                                     "dxo_zoom":  141,
+                                     "gb6_gpu":  9254,
+                                     "gb6_multi":  5245,
+                                     "gb6_single":  2010
+                                 }
+              }
+}
